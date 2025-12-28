@@ -82,7 +82,7 @@ components_manager:
             task_processor: main-task-processor
 
         handler-hello:
-            fs-task-processor: main-task-processor
+            task-processor: main-task-processor
 
         handler-ping:
             path: /ping
