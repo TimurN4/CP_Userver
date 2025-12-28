@@ -22,6 +22,7 @@ int main(int argc, char* argv[]) {
           .Append<userver::server::handlers::Ping>()
           .Append<userver::components::TestsuiteSupport>()
           .Append<userver::components::HttpClient>()
+          .Append<userver::components::HttpClientCore>()
           .Append<userver::server::handlers::TestsControl>();
 
   service_template::AppendHello(component_list);
