@@ -15,41 +15,41 @@ components_manager:
 
     components:                       # Configuring components that were registered via component_list
         # Settings common to all gRPC client factories
-        grpc-client-common:
-            # The TaskProcessor for blocking connection initiation
-            blocking-task-processor: grpc-blocking-task-processor
+        # grpc-client-common:
+        #     # The TaskProcessor for blocking connection initiation
+        #     blocking-task-processor: grpc-blocking-task-processor
 
-        grpc-client-factory:
-            # Optional channel parameters for gRPC Core
-            # https://grpc.github.io/grpc/core/group__grpc__arg__keys.html
-            channel-args: {}
+        # grpc-client-factory:
+        #     # Optional channel parameters for gRPC Core
+        #     # https://grpc.github.io/grpc/core/group__grpc__arg__keys.html
+        #     channel-args: {}
 
-        grpc-client-logging:
-        grpc-client-deadline-propagation:
+        # grpc-client-logging:
+        # grpc-client-deadline-propagation:
 
-        handler-hello:
+        # handler-hello:
 
-        hello-client:
-            endpoint: $hello-endpoint
+        # hello-client:
+        #     endpoint: $hello-endpoint
 
-        grpc-server:
-            port: 8081
-            service-defaults:
-                task-processor: main-task-processor
+        # grpc-server:
+        #     port: 8081
+        #     service-defaults:
+        #         task-processor: main-task-processor
 
-        grpc-client-middlewares-pipeline:
-        grpc-server-middlewares-pipeline:
+        # grpc-client-middlewares-pipeline:
+        # grpc-server-middlewares-pipeline:
 
-        congestion-control:
-        grpc-server-logging:
-        grpc-server-deadline-propagation:
-        grpc-server-congestion-control:
+        # congestion-control:
+        # grpc-server-logging:
+        # grpc-server-deadline-propagation:
+        # grpc-server-congestion-control:
 
         server:
             listener:                 # configuring the main listening socket...
                 port: $server-port            # ...to listen on this port and...
                 task_processor: main-task-processor    # ...process incoming requests on this task processor.
-        logging:
+        logging: #
             fs-task-processor: fs-task-processor
             loggers:
                 default:
@@ -81,8 +81,8 @@ components_manager:
             method: POST
             task_processor: main-task-processor
 
-        handler-hello:
-            task-processor: main-task-processor
+        # handler-hello:
+        #     task-processor: main-task-processor
 
         handler-ping:
             path: /ping
@@ -101,3 +101,23 @@ components_manager:
 
         dns-client:
             fs-task-processor: fs-task-processor
+
+        handler-user-get:
+            path: /api/v1/users/{id}
+            method: GET
+            task_processor: main-task-processor
+            auth:
+                types:
+                    - bearer
+                required:
+                    true
+
+        handler-user-reg:
+            path: /api/v1/users/reg
+            method: POST
+            task_processor: main-task-processor
+        
+        handler-user-login:
+            path: /api/v1/users/login
+            method: POST
+            task_processor: main-task-processor

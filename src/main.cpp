@@ -8,25 +8,51 @@
 #include <userver/ugrpc/client/component_list.hpp>
 #include <userver/ugrpc/server/component_list.hpp>
 #include <userver/utils/daemon_run.hpp>
+#include <userver/server/handlers/auth/auth_checker_factory.hpp>
 
-#include "hello.hpp"
-#include "hello_client.hpp"
+// My includes 
+#include <userver/storages/postgres/component.hpp>
+#include <userver/clients/dns/component.hpp>
+
+
+// #include <hello.hpp>
+// #include "hello_client.hpp"
+
+#include <utils/my_jwt_wrapper.hpp>
+#include <handlers/auth/auth.hpp>
+#include <handlers/users/users_reg.hpp>
+#include <handlers/users/users_login.hpp>
+#include <handlers/users/users_get.hpp>
 
 int main(int argc, char* argv[]) {
+  // auth middleware
+  userver::server::handlers::auth::RegisterAuthCheckerFactory<foodgram::handlers::auth::CheckerFactory>();
+  // working components
   auto component_list =
       userver::components::MinimalServerComponentList()
-          .AppendComponentList(userver::ugrpc::server::MinimalComponentList())
-          .AppendComponentList(userver::ugrpc::client::MinimalComponentList())
-          .Append<userver::congestion_control::Component>()
-          .Append<userver::ugrpc::client::ClientFactoryComponent>()
+          // .AppendComponentList(userver::ugrpc::server::MinimalComponentList())
+          // .AppendComponentList(userver::ugrpc::client::MinimalComponentList())
+          // .Append<userver::congestion_control::Component>()
+          // .Append<userver::ugrpc::client::ClientFactoryComponent>()
           .Append<userver::server::handlers::Ping>()
           .Append<userver::components::TestsuiteSupport>()
           .Append<userver::components::HttpClient>()
           .Append<userver::components::HttpClientCore>()
-          .Append<userver::server::handlers::TestsControl>();
+          .Append<userver::server::handlers::TestsControl>()
+          .Append<userver::clients::dns::Component>();
+  
+  // my components
+  component_list.Append<foodgram::handlers::user::reg::Handler>();
+  component_list.Append<foodgram::handlers::user::login::Handler>();
+  component_list.Append<foodgram::handlers::user::get::Handler>();
 
-  service_template::AppendHello(component_list);
-  service_template::AppendHelloClient(component_list);
+  // database component
+  component_list.Append<userver::components::Postgres>("postgres-db-1");
+  // service_template::AppendHello(component_list);
+  // service_template::AppendHelloClient(component_list);
+
+  
+  
 
   return userver::utils::DaemonMain(argc, argv, component_list);
 }

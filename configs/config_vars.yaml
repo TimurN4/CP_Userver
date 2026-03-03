@@ -10,4 +10,8 @@ server-grpc-port: 8081
 
 hello-endpoint: '[::1]:8081'
 
-dbconnection: 'postgresql://service_template_user:password@localhost:5432/service_template_db_1'
+# Так было с самого начала как я скачал шаблон для usever c gRPC
+# dbconnection: 'postgresql://service_template_user:password@localhost:5432/service_template_db_1'
+# Я думал что так можно подключится к моей БД которая работает в docker, но я тоже работаю в dev container, поэтому эти два контейнера ничего не знают друг о друге, поэтому так не подключится
+# dbconnection: 'postgresql://Timur:Ti4Habr@localhost:5432/userver_db'
+dbconnection: 'postgresql://Timur:Ti4Habr@postgres:5432/userver_db'

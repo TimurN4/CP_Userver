@@ -1,0 +1,37 @@
+#pragma once
+
+#include <string>
+#include <tuple>
+
+#include <userver/formats/json/value_builder.hpp>
+#include <userver/storages/postgres/io/io_fwd.hpp>
+#include <userver/storages/postgres/io/pg_types.hpp>
+#include <userver/storages/postgres/io/chrono.hpp>
+
+namespace foodgram::models {
+
+using SubscriptionId = std::int32_t;
+using Timestamp = userver::storages::postgres::TimePointTz;
+
+struct Subscription final {
+    std::int32_t fk_user_id;
+    std::int32_t fk_author_id;
+    Timestamp last_updated;
+
+    auto Introspect() { return std::tie(fk_user_id, fk_author_id, last_updated); }
+};
+
+userver::formats::json::Value
+Serialize(const Subscription& subscription, userver::formats::serialize::To<userver::formats::json::Value>);
+
+} // end namespace foodgram::models
+
+namespace userver::storages::postgres::io {
+
+template<>
+struct userver::storages::postgres::io::CppToUserPg<foodgram::models::Subscription> {
+    static constexpr DBTypeName postgres_name{"subscriptions"};
+};
+
+} // end namespace userver::storages::postgres::io
+

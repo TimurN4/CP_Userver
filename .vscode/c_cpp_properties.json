@@ -2,6 +2,13 @@
   "configurations": [
     {
       "name": "CMake",
+      "includePath": [
+        "${workspaceFolder}/**",
+        "${workspaceFolder}/third_party/cpp-jwt/include",
+        "${workspaceFolder}/third_party/cpp-jwt/include/jwt",
+        "/usr/local/include",
+        "/usr/include"
+      ],
       "compileCommands": "${config:cmake.buildDirectory}/compile_commands.json",
       "configurationProvider": "ms-vscode.cmake-tools"
     }

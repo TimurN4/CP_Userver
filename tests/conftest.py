@@ -6,32 +6,47 @@ import grpc
 
 from testsuite.databases.pgsql import discover
 
-import handlers.hello_pb2_grpc as hello_services  # noqa: E402, E501
+# import handlers.hello_pb2_grpc as hello_services  # noqa: E402, E501
 
 USERVER_CONFIG_HOOKS = ['prepare_service_config']
 pytest_plugins = [
+    'pytest_userver.plugins.core', 
     'pytest_userver.plugins.postgresql',
-    'pytest_userver.plugins.grpc',
+    # 'pytest_userver.plugins.grpc',
 ]
 
-
-@pytest.fixture
-def grpc_service(pgsql, grpc_channel, service_client):
-    return hello_services.HelloServiceStub(grpc_channel)
-
-
 @pytest.fixture(scope='session')
-def prepare_service_config(grpc_mockserver_endpoint):
+def prepare_service_config():
     def patch_config(config, config_vars):
+        # Проверяем, что путь к компонентам существует, 
+        # прежде чем тесты попытаются его изменить
         components = config['components_manager']['components']
-        components['hello-client']['endpoint'] = grpc_mockserver_endpoint
+        if 'logging' not in components:
+            components['logging'] = {
+                'fs-task-processor': 'fs-task-processor',
+                'loggers': {'default': {'file_path': '@stderr'}},
+            }
 
     return patch_config
 
 
-def pytest_configure(config):
-    sys.path.append(str(
-        pathlib.Path(__file__).parent.parent / 'proto/handlers/'))
+# @pytest.fixture
+# def grpc_service(pgsql, grpc_channel, service_client):
+#     return hello_services.HelloServiceStub(grpc_channel)
+
+
+# @pytest.fixture(scope='session')
+# def prepare_service_config(grpc_mockserver_endpoint):
+#     def patch_config(config, config_vars):
+#         components = config['components_manager']['components']
+#         components['hello-client']['endpoint'] = grpc_mockserver_endpoint
+
+#     return patch_config
+
+
+# def pytest_configure(config):
+#     sys.path.append(str(
+#         pathlib.Path(__file__).parent.parent / 'proto/handlers/'))
 
 
 @pytest.fixture(scope='session')
@@ -52,7 +67,7 @@ def initial_data_path(service_source_dir):
 def pgsql_local(service_source_dir, pgsql_local_create):
     """Create schemas databases for tests"""
     databases = discover.find_schemas(
-        'service_template',
+        'foodgram',
         [service_source_dir.joinpath('postgresql/schemas')],
     )
     return pgsql_local_create(list(databases.values()))

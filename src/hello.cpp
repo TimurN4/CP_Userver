@@ -6,6 +6,8 @@
 #include <userver/storages/postgres/cluster.hpp>
 #include <userver/utils/assert.hpp>
 
+#include <foodgram/sql_queries.hpp>
+
 namespace service_template {
 
 Hello::SayHelloResult Hello::SayHello(CallContext& /*context*/,
@@ -21,6 +23,11 @@ Hello::SayHelloResult Hello::SayHello(CallContext& /*context*/,
         "DO UPDATE SET count = users.count + 1 "
         "RETURNING users.count",
         name);
+    // auto result = pg_cluster_->Execute(
+    //   userver::storages::postgres::ClusterHostType::kMaster,
+    //   foodgram::sql::kVersion
+    // );
+    
 
     if (result.AsSingleRow<int>() > 1) {
       user_type = UserType::kKnown;
