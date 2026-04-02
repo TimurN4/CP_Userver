@@ -23,6 +23,20 @@
 #include <handlers/users/users_reg.hpp>
 #include <handlers/users/users_login.hpp>
 #include <handlers/users/users_get.hpp>
+#include <handlers/users/users_delete.hpp>
+#include <handlers/users/users_update.hpp>
+
+#include <handlers/ingredients/ingredients_get.hpp>
+#include <handlers/ingredients/ingredients_get_by_id.hpp>
+
+#include <handlers/subscription/get_users_subs.hpp>
+#include <handlers/subscription/subscribe.hpp>
+#include <handlers/subscription/unsubscribe.hpp>
+
+#include <handlers/recipes/recipes_create.hpp>
+#include <handlers/recipes/recipes_get_by_id.hpp>
+#include <handlers/recipes/recipes_delete.hpp>
+#include <handlers/recipes/recipes_update.hpp>
 
 int main(int argc, char* argv[]) {
   // auth middleware
@@ -45,6 +59,20 @@ int main(int argc, char* argv[]) {
   component_list.Append<foodgram::handlers::user::reg::Handler>();
   component_list.Append<foodgram::handlers::user::login::Handler>();
   component_list.Append<foodgram::handlers::user::get::Handler>();
+  component_list.Append<foodgram::handlers::user::del::Handler>();
+  component_list.Append<foodgram::handlers::user::update::Handler>();
+
+  component_list.Append<foodgram::handlers::ingredients::get::all::Handler>();
+  component_list.Append<foodgram::handlers::ingredients::get::id::Handler>();
+
+  component_list.Append<foodgram::handlers::subscriptions::get::Handler>();
+  component_list.Append<foodgram::handlers::subscriptions::subscribe::Handler>();
+  component_list.Append<foodgram::handlers::subscriptions::unsubscribe::Handler>();
+
+  component_list.Append<foodgram::handlers::recipe::create::Handler>();
+  component_list.Append<foodgram::handlers::recipe::get::id::Handler>();
+  component_list.Append<foodgram::handlers::recipe::del::Handler>();
+  component_list.Append<foodgram::handlers::recipe::update::Handler>();
 
   // database component
   component_list.Append<userver::components::Postgres>("postgres-db-1");

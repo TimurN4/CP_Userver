@@ -1,5 +1,6 @@
+#pragma once
+
 #include <string>
-#include <regex>
 
 namespace foodgram::validators::user {
 

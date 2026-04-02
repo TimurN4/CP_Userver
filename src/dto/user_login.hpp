@@ -9,8 +9,6 @@
 #include <userver/storages/postgres/io/pg_types.hpp>
 #include <userver/storages/postgres/io/chrono.hpp>
 
-#include "models/user.hpp"
-
 namespace foodgram::dto {
 
 using UserId = std::int32_t;

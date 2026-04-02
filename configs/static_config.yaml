@@ -101,6 +101,26 @@ components_manager:
 
         dns-client:
             fs-task-processor: fs-task-processor
+        ###
+        handler-user-reg:
+            path: /api/v1/users/reg
+            method: POST
+            task_processor: main-task-processor
+
+        handler-user-login:
+            path: /api/v1/users/login
+            method: POST
+            task_processor: main-task-processor
+
+        handler-user-delete:    ###
+            path: /api/v1/users/{id}/delete
+            method: DELETE
+            task_processor: main-task-processor
+            auth:
+                types:
+                    - bearer
+                required:
+                    true
 
         handler-user-get:
             path: /api/v1/users/{id}
@@ -112,12 +132,88 @@ components_manager:
                 required:
                     true
 
-        handler-user-reg:
-            path: /api/v1/users/reg
+        handler-user-update:    ###
+            path: /api/v1/users/{id}/update
+            method: PATCH
+            task_processor: main-task-processor
+            auth:
+                types:
+                    - bearer
+                required:
+                    true
+        ###
+        handler-ingredients-get-by-id:
+            path: /api/v1/ingredients/{id}
+            method: GET
+            task_processor: main-task-processor
+
+        handler-ingredients-get-all:
+            path: /api/v1/ingredients
+            method: GET
+            task_processor: main-task-processor
+        ###
+        handler-subscription-get-by-id:
+            path: /api/v1/users/{id}/subscriptions
+            method: GET
+            task_processor: main-task-processor
+
+        handler-subscribe-user:
+            path: /api/v1/users/{id}/subscribe
             method: POST
+            task_processor: main-task-processor
+            auth:
+                types:
+                    - bearer
+                required:
+                    true
+
+        handler-unsubscribe-user:
+            path: /api/v1/users/{id}/unsubscribe
+            method: DELETE
+            task_processor: main-task-processor
+            auth:
+                types:
+                    - bearer
+                required:
+                    true
+        ###
+        handler-create-recipe:
+            path: /api/v1/recipes/
+            method: POST
+            task_processor: main-task-processor
+            auth:
+                types:
+                    - bearer
+                required:
+                    true
+
+        handler-get-recipe:
+            path: /api/v1/recipes/{id}
+            method: GET
             task_processor: main-task-processor
         
-        handler-user-login:
-            path: /api/v1/users/login
-            method: POST
+        handler-delete-recipe:
+            path: /api/v1/recipes/{id}/
+            method: DELETE
             task_processor: main-task-processor
+            auth:
+                types:
+                    - bearer
+                required:
+                    true
+
+        handler-update-recipe:
+            path: /api/v1/recipes/{id}/
+            method: PUT
+            task_processor: main-task-processor
+            auth:
+                types:
+                    - bearer
+                required:
+                    true
+        
+        
+        # handler-get-recipes:
+        #     path: /api/v1/recipes/page/{id}
+        #     method: GET
+        #     task_processor: main-task-processor

@@ -1,21 +1,38 @@
-// #include <handlers/ingredients/ingredients_get.hpp>
+#include <handlers/ingredients/ingredients_get.hpp>
 
-// namespace foodgram::handlers::ingredients::get {
+namespace foodgram::handlers::ingredients::get::all {
 
-// class Handler : public Handler_base {
-//     static constexpr std::string_view kName = "handler-user-get";
+userver::formats::json::Value Handler::HandleRequestJsonThrow(
+    const userver::server::http::HttpRequest& request,
+    const userver::formats::json::Value& request_json,
+    userver::server::request::RequestContext& context
+) const {
+    userver::formats::json::ValueBuilder ans;
 
-//     using Handler_base::Handler_base;
-
-//     userver::formats::json::Value HandleRequestJsonThrow(
-//         const userver::server::http::HttpRequest& request,
-//         const userver::formats::json::Value& request_json,
-//         userver::server::request::RequestContext& context
-//     ) const {
+    try
+    {
+        auto query_result = GetPg().Execute(
+            userver::storages::postgres::ClusterHostType::kSlave,
+            sql::kIngredientsGet
+        );
+        auto users = query_result.AsContainer<std::vector<foodgram::dto::IngredientDTO>>(userver::storages::postgres::kRowTag);
         
-//     }
+        auto res = ans["ingredients"];
+        if(users.empty()) {
+            res = "No ingredients yet";
+        } else {
+            for(const auto& user : users) {
+                res.PushBack(user);
+            }
+        }
+    }
+    catch(const std::exception& e)
+    {   
+        request.SetResponseStatus(userver::server::http::HttpStatus::kInternalServerError);
+        ans["err"] = e.what();
+    }
 
+    return ans.ExtractValue();
+}
 
-// };
-
-// } // endnamespace foodgram::handlers::ingredients
+} // endnamespace foodgram::handlers::ingredients

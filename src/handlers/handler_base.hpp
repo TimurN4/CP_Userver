@@ -6,6 +6,8 @@
 #include <userver/server/handlers/http_handler_json_base.hpp>
 #include <userver/storages/postgres/postgres_fwd.hpp>
 #include <userver/components/component_fwd.hpp>
+#include <foodgram/sql_queries.hpp>
+
 
 //#include "maybe cache"
 

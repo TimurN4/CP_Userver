@@ -3,6 +3,7 @@
 
 #include <foodgram/sql_queries.hpp>
 #include <userver/formats/json/value_builder.hpp>
+#include <dto/user.hpp>
 
 namespace foodgram::handlers::user::get {
 
@@ -11,26 +12,24 @@ userver::formats::json::Value Handler::HandleRequestJsonThrow(
     const userver::formats::json::Value& request_json,
     userver::server::request::RequestContext& context
 ) const {
-    // auto user_id = request.GetPathArg("id");
-    // // auto result = GetPg().Execute(
-    // //     userver::storages::postgres::ClusterHostType::kMaster,
-    // //     "SELECT * FROM users WHERE user_id = $1",
-    // //     user_id
-    // // );
-    // auto result = GetPg().Execute(
-    //     userver::storages::postgres::ClusterHostType::kMaster,
-    //     "SELECT * FROM users WHERE user_id = 1"
-    // );
-    
-
-    // auto user = result.AsSingleRow<foodgram::models::User>(userver::storages::postgres::kRowTag);
-    // userver::formats::json::ValueBuilder builder;
-    // builder["user"] = user.user_name;
-    // builder["temp"] = context.GetData<std::string>("id");
-
-    // return builder.ExtractValue();
     userver::formats::json::ValueBuilder ans;
-    ans["result"] = "All good";
+
+    try
+    {
+        auto query_result = GetPg().Execute(
+            userver::storages::postgres::ClusterHostType::kSlave,
+            sql::kUserGetFullInfoById,
+            std::stoi(request.GetPathArg("id"))
+        );
+        
+        ans["user"] = query_result.AsSingleRow<foodgram::dto::UserDTO>(userver::storages::postgres::kRowTag);
+    }
+    catch(const std::exception& e)
+    {   
+        request.SetResponseStatus(userver::server::http::HttpStatus::kInternalServerError);
+        ans["err"] = e.what();
+    }
+
     return ans.ExtractValue();
 }
 

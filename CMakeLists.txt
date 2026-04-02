@@ -44,7 +44,7 @@ add_subdirectory(third_party/cpp-jwt)
 
 # My changes: linking JWT with others
 target_link_libraries(${PROJECT_NAME}_objs PUBLIC cpp-jwt)
-
+# # # # # # # # # # # # # #
 # file(GLOB SQL_FILES CONFIGURE_DEPENDS src/db/*.sql)
 # userver_add_sql_library(
 #     ${PROJECT_NAME}_sql

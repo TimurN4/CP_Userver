@@ -6,8 +6,8 @@ namespace foodgram::dto {
 
 UserLoginDTO Parse(const userver::formats::json::Value& json, userver::formats::parse::To<UserLoginDTO>) {
     return UserLoginDTO{
-        json["user"]["email"].As<std::string>(),
-        json["user"]["password"].As<std::string>()
+        json["email"].As<std::string>(),
+        json["password"].As<std::string>()
     };
 }
 

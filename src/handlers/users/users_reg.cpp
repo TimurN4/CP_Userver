@@ -15,7 +15,7 @@ userver::formats::json::Value Handler::HandleRequestJsonThrow(
     const userver::formats::json::Value& request_json,
     userver::server::request::RequestContext& context
 ) const {
-    auto user_reg_dto = request_json["user"].As<dto::UserRegistrationDTO>();
+    auto user_reg_dto = request_json["user"].As<dto::UserRegistrationDTO>(); // тут работает Parse(парсит json в struct)
     userver::formats::json::ValueBuilder ans;
     // сам ловит исключение и сам же генерирует ответ, аналогично если это исклббчение в транзакции(userver сам сделает roollback)
     foodgram::validators::validate(user_reg_dto);

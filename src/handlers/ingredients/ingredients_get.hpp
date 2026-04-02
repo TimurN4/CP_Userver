@@ -2,11 +2,13 @@
 
 #include <handlers/handler_base.hpp>
 #include <userver/storages/postgres/cluster.hpp>
+#include <dto/ingredient.hpp>
 
-namespace foodgram::handlers::ingredients::get {
+namespace foodgram::handlers::ingredients::get::all {
 
 class Handler : public Handler_base {
-    static constexpr std::string_view kName = "handler-user-get";
+public:
+    static constexpr std::string_view kName = "handler-ingredients-get-all";
 
     using Handler_base::Handler_base;
 
@@ -17,4 +19,4 @@ class Handler : public Handler_base {
     ) const override;
 };
 
-} // endnamespace foodgram::handlers::ingredients
+} // endnamespace foodgram::handlers::ingredients::get::all

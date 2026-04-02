@@ -15,7 +15,7 @@ userver::formats::json::Value Handler::HandleRequestJsonThrow(
 ) const {
     userver::formats::json::ValueBuilder ans;
 
-    const dto::UserLoginDTO user  = request_json.As<dto::UserLoginDTO>();
+    const dto::UserLoginDTO user  = request_json["user"].As<dto::UserLoginDTO>();
     auto query = GetPg().Execute(
         userver::storages::postgres::ClusterHostType::kSlave,
         sql::kUserGetLoginInfoByEmail,
@@ -30,15 +30,15 @@ userver::formats::json::Value Handler::HandleRequestJsonThrow(
     };
     
     if(query.IsEmpty()) {
-        request.SetResponseStatus(userver::server::http::HttpStatus::kNoContent);
+        request.SetResponseStatus(userver::server::http::HttpStatus::kInternalServerError);
         ans["user"]["error"] = "Email not found";
         return ans.ExtractValue();
     }
     auto query_result = query.AsSingleRow<auth_data>(userver::storages::postgres::kRowTag);
     auto coded_password = userver::crypto::hash::Sha256(user.password + query_result.salt);
     if(coded_password != query_result.password_hash) {
-        request.SetResponseStatus(userver::server::http::HttpStatus::kNotAcceptable);
-        ans["user"]["error"] = "Wring password";
+        request.SetResponseStatus(userver::server::http::HttpStatus::kInternalServerError);
+        ans["user"]["error"] = "Wrong password";
         return ans.ExtractValue();
     }
     ans["user"]["user_id"] = query_result.user_id;

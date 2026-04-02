@@ -1,4 +1,5 @@
 #include <validators/user.hpp>
+#include <regex>
 
 namespace foodgram::validators::user {
 
